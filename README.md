@@ -9,14 +9,18 @@
 
 ---
 
-## 📦 Required Downloads (Google Drive Links)
+## 📦 Required Downloads (Google Drive)
 
-| Package | Required For | Download |
+Download `#STOMO_BASE_v*.zip`, `#STOMO_DEVICES_v*.zip`, `plataform-tools-latest-windows.zip`, and firmware files from the shared Google Drive folder:
+
+👉 **[Download All Required Files on Google Drive](https://drive.google.com/drive/folders/1T54Qh6_FJrtXd5uB8K8-HIU57K32ZdrW)**
+
+| Package | Required For | Link |
 |---|---|---|
-| `#STOMO_BASE_v*.zip` | Stomo OS base patches, overlays, fonts, themes & apps | [**Google Drive (Add Link)**](https://drive.google.com/) *(replace with your `#STOMO_BASE` Google Drive URL)* |
-| `#STOMO_DEVICES_v*.zip` | Device-specific overlays (`-50-pro-eqe`, `-50-ultra-ctwo`, etc.) | [**Google Drive (Add Link)**](https://drive.google.com/) *(replace with your `#STOMO_DEVICES` Google Drive URL)* |
-| `plataform-tools-latest-windows.zip` | Windows `fastboot.exe` & `adb.exe` bundled into output | [**Google Drive (Add Link)**](https://drive.google.com/) *(or [Android SDK Platform Tools](https://developer.android.com/tools/releases/platform-tools))* |
-| Stock Motorola Firmware | `boot.img`, `init_boot.img`, `vendor_boot.img`, `dtbo.img`, `vbmeta*.img`, `super.img_sparsechunk.*`, `flashfile.xml` | [**Google Drive (Add Link)**](https://drive.google.com/) |
+| `#STOMO_BASE_v*.zip` | Stomo OS base patches, overlays, fonts, themes & apps | [Google Drive Folder](https://drive.google.com/drive/folders/1T54Qh6_FJrtXd5uB8K8-HIU57K32ZdrW) |
+| `#STOMO_DEVICES_v*.zip` | Device-specific overlays (`-50-pro-eqe`, `-50-ultra-ctwo`, etc.) | [Google Drive Folder](https://drive.google.com/drive/folders/1T54Qh6_FJrtXd5uB8K8-HIU57K32ZdrW) |
+| `plataform-tools-latest-windows.zip` | Windows `fastboot.exe` & `adb.exe` bundled into output | [Google Drive Folder](https://drive.google.com/drive/folders/1T54Qh6_FJrtXd5uB8K8-HIU57K32ZdrW) |
+| Stock Motorola Firmware | `boot.img`, `init_boot.img`, `vendor_boot.img`, `dtbo.img`, `vbmeta*.img`, `super.img_sparsechunk.*`, `flashfile.xml` | [Google Drive Folder](https://drive.google.com/drive/folders/1T54Qh6_FJrtXd5uB8K8-HIU57K32ZdrW) |
 
 Official Stomo OS updates & base releases: [t.me/getstomo](https://t.me/getstomo)
 
