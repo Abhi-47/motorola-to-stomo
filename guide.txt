@@ -1,0 +1,94 @@
+================================================================================
+      STOMO OS DYNAMIC MULTI-DEVICE BUILD & FLASHING GUIDE
+================================================================================
+Developer/Builder: Ak-47(Abhi-47)
+Target Devices : Dynamic (auto-detected from codename folder e.g. eqe/, ctwo/,
+                 fogos/, manaus/, vienna/, or from flashfile.xml / stock/)
+Android Builds : Android 15 / Android 16 / Android 17
+Script         : build_stomo.sh (Single All-in-One Script)
+Base Package   : Newest *STOMO*BASE*.zip (auto-detected)
+Device Package : Newest *STOMO*DEVICES*.zip (auto-detected)
+PC Tools       : Newest *plat*form-tools*.zip (auto-detected)
+
+--------------------------------------------------------------------------------
+1. FOLDER LAYOUT ON PHONE (/sdcard/Movies/ or /sdcard/Documents/)
+--------------------------------------------------------------------------------
+Name your stock firmware folder after the device codename (for example `eqe/`,
+`ctwo/`, `fogos/`, `manaus/`), OR keep `stock/` (auto-detected via flashfile.xml):
+
+/sdcard/Movies/
+├── build_stomo.sh                        <-- Single all-in-one build & zip script
+├── #STOMO_BASE_v<ver>.zip                <-- Stomo Base archive (newest auto-picked)
+├── #STOMO_DEVICES_v<ver>.zip             <-- Stomo Devices archive (newest auto-picked)
+├── plataform-tools-latest-windows.zip    <-- Windows adb/fastboot tools
+└── eqe/                                  <-- Device codename folder (or ctwo/, stock/, etc.)
+    ├── boot.img, init_boot.img           <-- (Or place the stock firmware .zip here)
+    ├── vendor_boot.img, dtbo.img
+    ├── radio.img, BTFM.bin, logo.bin     <-- Optional stock firmware files
+    ├── super.img_sparsechunk.0 ... N
+    ├── vbmeta.img, vbmeta_system.img
+    └── flashfile.xml / servicefile.xml   <-- Auto-detected & auto-converted
+
+--------------------------------------------------------------------------------
+2. HOW TO RUN THE BUILD (IN TERMUX)
+--------------------------------------------------------------------------------
+One-Time Termux Setup (run inside Termux; script also auto-installs python/unzip):
+  pkg update && pkg upgrade -y
+  pkg install root-repo -y
+  pkg install tsu python unzip tar erofs-utils android-tools -y
+  termux-setup-storage
+
+Interactive mode (auto-detects newest base/devices/codename + opens Feature Selector):
+  bash /sdcard/Movies/build_stomo.sh
+
+Run directly as root (Magisk/KernelSU/APatch su):
+  su -c "/data/data/com.termux/files/usr/bin/bash /sdcard/Movies/build_stomo.sh"
+
+One-command non-interactive build (defaults: Android 16 + all 10 features ON):
+  bash /sdcard/Movies/build_stomo.sh -y
+
+Specify codename folder/device or Android version explicitly:
+  bash /sdcard/Movies/build_stomo.sh -d ctwo -y -a 16
+
+Feature Toggles (ALL ON by default; Interactive [S] Y/N guided, 9 y/n, 1,2,3,10, or CLI flags):
+  [1]  Core System Patches         (--no-system-patches)
+  [2]  Remove Bloatware            (--no-bloat-removal; also removes Gboard unless --keep-gboard)
+  [3]  Blur, Gestures & Perf       (--no-performance-tweaks)
+  [4]  Stomo System Icons & UI     (--no-system-icons)
+  [5]  Custom Fonts & Icon Shapes  (--no-fonts-shapes)
+  [6]  Pixel Colors & Themes       (--no-pixel-themes)
+  [7]  Pixel Board App             (--no-pixel-board)
+  [8]  Stomo Apps & Dialer         (--no-stomo-apps)
+  [9]  Stomo Wallpapers & Layout   (--no-wallpapers)
+  [10] Skip First-Boot Setup       (--no-skip-setup)
+  [11+] New Base/Device Features   (auto-discovered from #STOMO_BASE & #STOMO_DEVICES;
+                                    ON by default; use --disable <num|key> or menu)
+  All ON                           (--all-features, default)
+
+Extra Utility Modes:
+  bash build_stomo.sh --convert-xml [DIR]    # Convert Motorola XMLs to .bat/.sh
+  bash build_stomo.sh --gen-flash-bat [DIR]  # Generate #FLASH_STOMO_EN.bat
+  bash build_stomo.sh --zip-only [DIR]       # Package output folder into dated .zip
+  bash build_stomo.sh --help                 # Show all options
+
+--------------------------------------------------------------------------------
+3. OUTPUT & FLASHING ON WINDOWS PC
+--------------------------------------------------------------------------------
+Output Location:
+  /sdcard/Movies/STOMO_OUTPUT_<codename>_A<ver>/
+  └── STOMO_OS_<codename>_A<ver>_<YYYYMMDD>.zip
+      ├── product.img, system.img, system_ext.img, vendor.img (Stomo sparse)
+      ├── vendor_dlkm.img, system_dlkm.img, odm.img (from stock super)
+      ├── boot.img, init_boot.img, vendor_boot.img, dtbo.img, recovery.img
+      ├── vbmeta.img, vbmeta_system.img (patched 0x03)
+      ├── radio.img, BTFM.bin, dspso.bin, logo.bin, bootloader.img, gpt.bin
+      ├── #FLASH_STOMO_EN.bat + stock_flash_scripts/
+      └── fastboot.exe, adb.exe, DLLs (from platform-tools)
+
+Flashing:
+1. Extract STOMO_OS_<codename>_A<ver>.zip on your Windows PC.
+2. Reboot phone to bootloader (`adb reboot bootloader`).
+3. Double-click `#FLASH_STOMO_EN.bat`.
+4. Pick wipe ([1] Clean install recommended), choose whether to flash modem/radio/logo,
+   and let it flash bootloader images -> fastbootd dynamic partitions -> reboot.
+================================================================================

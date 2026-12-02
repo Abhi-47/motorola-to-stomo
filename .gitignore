@@ -1,0 +1,19 @@
+# Large archives, firmware & output directories (use Google Drive links in README.md)
+*.zip
+*.img
+*.bin
+*.mbn
+*.elf
+*.raw
+*.tar
+*.apk
+STOMO_OS_*/
+STOMO_OUTPUT_*/
+stock_flash_scripts/
+backup/
+stock/
+eqe/
+ctwo/
+fogos/
+manaus/
+vienna/
